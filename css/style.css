@@ -1,0 +1,397 @@
+/* ===== CSS Variables for Color Palettes ===== */
+:root {
+    /* Palette 1 - Energetic */
+    --palette1-primary: #8ECAE6;
+    --palette1-secondary: #219EBC;
+    --palette1-dark: #023047;
+    --palette1-accent1: #FFB703;
+    --palette1-accent2: #FB8500;
+
+    /* Palette 2 - Dreamy */
+    --palette2-primary: #FDC5F5;
+    --palette2-secondary: #F7AEF8;
+    --palette2-dark: #B388EB;
+    --palette2-accent1: #8093F1;
+    --palette2-accent2: #72DDF7;
+
+    /* Palette 3 - Bold */
+    --palette3-primary: #EDAE49;
+    --palette3-secondary: #D1495B;
+    --palette3-dark: #00798C;
+    --palette3-accent1: #30638E;
+    --palette3-accent2: #003D5B;
+
+    /* Default to Palette 1 */
+    --primary: var(--palette1-primary);
+    --secondary: var(--palette1-secondary);
+    --dark: var(--palette1-dark);
+    --accent1: var(--palette1-accent1);
+    --accent2: var(--palette1-accent2);
+}
+
+/* Palette 1 Theme */
+.theme-palette1 {
+    --primary: var(--palette1-primary);
+    --secondary: var(--palette1-secondary);
+    --dark: var(--palette1-dark);
+    --accent1: var(--palette1-accent1);
+    --accent2: var(--palette1-accent2);
+}
+
+/* Palette 2 Theme */
+.theme-palette2 {
+    --primary: var(--palette2-primary);
+    --secondary: var(--palette2-secondary);
+    --dark: var(--palette2-dark);
+    --accent1: var(--palette2-accent1);
+    --accent2: var(--palette2-accent2);
+}
+
+/* Palette 3 Theme */
+.theme-palette3 {
+    --primary: var(--palette3-primary);
+    --secondary: var(--palette3-secondary);
+    --dark: var(--palette3-dark);
+    --accent1: var(--palette3-accent1);
+    --accent2: var(--palette3-accent2);
+}
+
+/* ===== Base Styles ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, var(--dark), var(--secondary));
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.drum-machine-container {
+    max-width: 800px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== Header Styles ===== */
+.drum-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.drum-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.theme-selector, .volume-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-selector select, .volume-control input {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--dark);
+    font-weight: 600;
+}
+
+#volume-value {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ===== Drum Machine Styles ===== */
+.drum-machine {
+    background: var(--dark);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.display {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.current-sound {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    min-height: 2rem;
+    color: var(--accent1);
+}
+
+.bpm-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.bpm-control input {
+    flex: 1;
+    max-width: 200px;
+}
+
+/* ===== Drum Pads Styles ===== */
+.drum-pads {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.drum-pad {
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, var(--primary), var(--secondary));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.drum-pad:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+}
+
+.drum-pad:active, .drum-pad.playing {
+    transform: scale(0.95);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent1);
+}
+
+.drum-pad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(145deg, transparent, rgba(255, 255, 255, 0.1));
+    border-radius: 12px;
+}
+
+.pad-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.drum-pad kbd {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    color: white;
+}
+
+.sound-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== Sequencer Styles ===== */
+.sequencer {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.sequencer h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--accent1);
+}
+
+.sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 4px;
+    margin-bottom: 1rem;
+}
+
+.step {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.step.active {
+    background: var(--accent1);
+    transform: scale(1.1);
+}
+
+.step.current {
+    border-color: var(--accent2);
+    box-shadow: 0 0 10px var(--accent2);
+}
+
+.sequence-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.control-btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 25px;
+    background: var(--primary);
+    color: var(--dark);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    background: var(--secondary);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+/* ===== Instructions Styles ===== */
+.instructions {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.instructions h3 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--accent1);
+}
+
+.instruction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.instruction {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 4px solid var(--primary);
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .drum-machine-container {
+        padding: 1rem;
+    }
+    
+    .drum-header h1 {
+        font-size: 2rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .drum-pads {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    
+    .sequence-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+    
+    .instruction-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .drum-pads {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .sequence-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .sequence-controls {
+        flex-direction: column;
+    }
+    
+    .control-btn {
+        width: 100%;
+    }
+}
+
+/* Animations */
+@keyframes glow {
+    0% { box-shadow: 0 0 5px var(--accent1); }
+    50% { box-shadow: 0 0 20px var(--accent1), 0 0 30px var(--accent2); }
+    100% { box-shadow: 0 0 5px var(--accent1); }
+}
+
+.drum-pad.playing {
+    animation: glow 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.current-sound.playing {
+    animation: pulse 0.3s ease;
+}
